@@ -1,45 +1,108 @@
-# Deep Learning for Deepfake Audio Detection
+# 🎙️ Deep Learning for Deepfake Audio Detection
 
-This project aims to detect Deepfake generated audio by creating three different deep learning models to classify between real and fake audio. The goal is to prevent decietful or malicious AI content by correcting flagging the content as AI generated. 
+This project focuses on detecting **AI-generated (deepfake) audio** using multiple deep learning architectures. The objective is to build and compare different neural network models that can accurately classify audio samples as **Real** or **Fake**, helping to combat malicious or deceptive AI-generated voice content.
 
-<br>
+I implemented and experimented with multiple architectures, performed feature engineering, trained the models, and evaluated their comparative performance.
 
-![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white)
-![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white)
-![Keras](https://img.shields.io/badge/Keras-%23D00000.svg?style=for-the-badge&logo=Keras&logoColor=white)
-![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
+---
 
+## 🚀 Tech Stack
 
-## Dataset
+- PyTorch  
+- TensorFlow  
+- Keras  
+- NumPy  
+- Pandas  
+- scikit-learn  
+- Matplotlib  
+- librosa  
 
-The data used comes from DEEP-VOICE: DeepFake Voice Recognition dataset. The dataset is composed of 56 ai audio files, 8 real audio files, and a csv document containing 11779 x 26 features extracted using librosa. Using librosa and the audio files, a new dataset consisting of 10 consecutive seconds datapoints were generated for better recurrent neural network analysis
+---
 
-More information can be found at: [Kaggle Dataset](https://www.kaggle.com/datasets/birdy654/deep-voice-deepfake-voice-recognition/)
+## 📂 Dataset
 
+The dataset used is **DEEP-VOICE: DeepFake Voice Recognition Dataset**, available on Kaggle.
 
+- 56 AI-generated audio samples  
+- 8 Real audio samples  
+- 11,779 × 26 extracted features (via `librosa`)  
 
-## Getting Started
+To improve sequential learning performance (especially for recurrent models), I:
 
-<!-- Model checkpoints can be downloaded at: [https://drive.google.com/drive/folders/1JmsNXJ9Hsimfr2JaOQ9sa2yyxFtptSyK?usp=sharing](https://drive.google.com/drive/folders/sfsdfsdfsdfsdf) -->
+- Reprocessed raw audio files  
+- Generated **10-second consecutive audio segments**  
+- Extracted time-series features suitable for LSTM and Transformer models  
 
-The following model checkpoints are available:
+Dataset Link:  
+https://www.kaggle.com/datasets/birdy654/deep-voice-deepfake-voice-recognition/
 
-- LSTM
-- Transformer
-- Wav2Vec2
+---
 
-  
-## Installation
+## 🧠 Models Implemented
 
-The code requires `python>=3.8`. Required dependencies are found in `requirements.txt`.
+### 1️⃣ LSTM Model
+
+A deep recurrent neural network consisting of 6 layers designed to capture temporal dependencies in audio features.
+
+- Sequential feature modeling  
+- Dropout for regularization  
+- Fully connected classification layer  
+
+---
+
+### 2️⃣ Transformer Model
+
+A custom Transformer-based architecture for sequence classification.
+
+- Multi-head self-attention  
+- Positional encoding  
+- Feed-forward layers  
+- Improved long-range dependency modeling  
+
+---
+
+### 3️⃣ Wav2Vec2-Based Model
+
+A model built using a pretrained Wav2Vec2 feature extractor with a custom classification head.
+
+- Leveraged pretrained speech representations  
+- Fine-tuned on deepfake classification task  
+- Achieved best overall performance  
+
+Based on:  
+wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations  
+https://arxiv.org/pdf/2006.11477
+
+---
+
+## 📊 Performance
+
+All three models were evaluated using classification metrics.
+
+### Observations:
+
+- All models performed competitively  
+- LSTM and Transformer achieved similar results  
+- Wav2Vec2-based model achieved the highest overall accuracy  
+
+Despite slight differences in preprocessing pipelines, performance across models was relatively close.
+
+---
+
+## ⚙️ Installation
+
+### Requirements
+
+Python >= 3.8
+
+### Clone Repository
+
 
 Clone the repository locally using
 
 ```
-git clone https://github.com/kaifanyu/DeepFake-Audio-Detection.git
+git clone https://github.com/Chandrika-Mudhiraj/DEEPFAKE-AUDIO-DETECTION.git
+
 ```
 
 Create a virtual environment for dependencies (optional) then install dependencies using
@@ -83,13 +146,27 @@ The following shows various aspects for each model.
 
 <br>
 
-Comparison of LSTM, Transformer v1, and Wav2Vec2 custom model.
+### Future Improvements
 
-Although different datapoints were used between the Wav2Vec2 model as it was extracted using Wav2Vec2 pretrained model, most of the models actually performed relatively the same when scored, with some models just slightly outperforming the others. The Wav2Vec2 gave the best overall accuracy
+- Increase dataset size for better generalization
+
+- Apply data augmentation techniques
+
+- Implement cross-dataset validation
+
+- Deploy as a real-time API service
+
+- Integrate explainable AI techniques for interpretability
 
 
-## Acknowledgements
+## Key Contributions
 
-This project makes use of the base Unet3+ implementation described in the following paper:
+- Implemented and compared three deep learning architectures
 
-[wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations](https://arxiv.org/pdf/2006.11477)
+- Reprocessed raw audio into structured time-series format
+
+- Built custom training and evaluation pipelines
+
+- Conducted comparative model performance analysis
+
+- Applied both traditional feature extraction (librosa) and pretrained representation learning
